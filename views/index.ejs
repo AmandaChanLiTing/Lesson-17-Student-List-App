@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Student List App</a>
+
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/addStudent">Add Student</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <br>
+
+        <div class="text-center">
+            <h2>Students from Student List App Database</h2>
+        </div>
+
+        <br>
+
+        <table class="table table-hover text-center">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Date of Birth</th>
+                    <th>Contact</th>
+                    <th>Image</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% for(let i=0; i < students.length; i++) { %>
+
+                    <tr>
+
+                        <td>
+                            <a href="/student/<%= students[i].studentId %>">
+                                <%= students[i].name %>
+                            </a>
+                        </td>
+
+                        <td>
+                            <%= students[i].dob %>
+                        </td>
+
+                        <td>
+                            <%= students[i].contact %>
+                        </td>
+
+                        <td>
+                            <img src="<%= students[i].image %>" alt="<%= students[i].name %>" width="100">
+                        </td>
+                        <td>
+                            <a href="/editStudent/<%= students[i].studentId %>" class="btn btn-warning">
+                                Edit
+                            </a>
+                        </td>
+                        <td>
+                            <a href="/deletestudent/<%= students[i].studentId %>"
+                                onclick="return confirm('Are you sure you want to delete this student?')">
+                                Delete
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    <% } %>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</body>
+
+</html>
